@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base target="_self">
+<title>Muhammed Yağmur — Hukukçu</title>
+<style>
+  :root {
+    --zemin: #170a0e;
+    --zemin-2: #241016;
+    --kart: #31161e;
+    --altin: #d4af37;
+    --altin-acik: #ecd07f;
+    --metin: #f4e9ec;
+    --soluk: #c3a8af;
+    --cizgi: rgba(212, 175, 55, .28);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+      radial-gradient(1100px 500px at 80% -10%, rgba(212,175,55,.10), transparent 60%),
+      radial-gradient(1000px 600px at -10% 30%, rgba(140,32,58,.22), transparent 55%),
+      radial-gradient(800px 500px at 50% 110%, rgba(110,20,42,.18), transparent 60%),
+      var(--zemin);
+    color: var(--metin);
+    line-height: 1.7;
+  }
+  .orne {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  /* ---------- Üst menü ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 6vw;
+    background: rgba(23, 10, 14, .82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--cizgi);
+  }
+  nav .marka { letter-spacing: .12em; font-size: 1.05rem; }
+  nav .marka b { color: var(--altin); font-weight: 600; }
+  nav ul { display: flex; gap: 26px; list-style: none; }
+  nav a {
+    color: var(--soluk); text-decoration: none;
+    font-size: .95rem; letter-spacing: .04em;
+    transition: color .2s;
+  }
+  nav a:hover { color: var(--altin-acik); }
+
+  /* ---------- Karşılama ---------- */
+  header {
+    min-height: 88vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 40px 6vw;
+    position: relative;
+  }
+  header .uzmanlik {
+    color: var(--altin);
+    letter-spacing: .35em; text-transform: uppercase;
+    font-size: .85rem; margin-bottom: 18px;
+  }
+  header h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 500; line-height: 1.15; margin-bottom: 22px;
+  }
+  header h1 em {
+    font-style: italic;
+    background: linear-gradient(120deg, var(--altin), var(--altin-acik));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  header p.giris {
+    max-width: 560px; color: var(--soluk); font-size: 1.08rem;
+  }
+  .cizgi-altin {
+    width: 72px; height: 2px; margin: 28px 0 0;
+    background: linear-gradient(90deg, var(--altin), transparent);
+  }
+  .asagI {
+    position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+    color: var(--soluk); text-decoration: none; font-size: 1.3rem;
+    animation: suzulme 2.2s ease-in-out infinite;
+  }
+  @keyframes suzulme {
+    0%, 100% { transform: translate(-50%, 0); opacity: .55; }
+    50% { transform: translate(-50%, 9px); opacity: 1; }
+  }
+
+  /* ---------- Bölümler ---------- */
+  section { padding: 90px 6vw; }
+  .bolum-baslik {
+    font-size: .85rem; letter-spacing: .3em; text-transform: uppercase;
+    color: var(--altin); margin-bottom: 10px;
+  }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 500; margin-bottom: 34px; }
+  h2::after {
+    content: ""; display: block; width: 56px; height: 2px;
+    margin-top: 14px;
+    background: linear-gradient(90deg, var(--altin), transparent);
+  }
+
+  /* Hakkımda */
+  .hakkimda-grid {
+    display: grid; grid-template-columns: 300px 1.3fr 1fr; gap: 36px; align-items: start;
+  }
+  .portre {
+    position: relative;
+    border-radius: 14px;
+    padding: 6px;
+    background: linear-gradient(160deg, var(--altin), rgba(212,175,55,.15) 55%, rgba(212,175,55,.5));
+    box-shadow: 0 14px 34px rgba(0,0,0,.45);
+  }
+  .portre img {
+    display: block; width: 100%; height: auto;
+    border-radius: 10px;
+  }
+  .portre figcaption {
+    font-family: system-ui, -apple-system, sans-serif;
+    text-align: center; font-size: .8rem; letter-spacing: .08em;
+    color: var(--altin-acik); padding: 8px 4px 4px;
+  }
+  .hakkimda-grid p { color: var(--soluk); margin-bottom: 16px; font-size: 1.05rem; }
+  .hakkimda-grid p:first-child::first-letter {
+    font-size: 3rem; float: left; line-height: 1;
+    padding: 4px 10px 0 0; color: var(--altin);
+  }
+  .deger-kart {
+    background: linear-gradient(160deg, var(--kart), var(--zemin-2));
+    border: 1px solid var(--cizgi);
+    border-radius: 12px; padding: 28px;
+  }
+  .deger-kart h3 { color: var(--altin-acik); font-weight: 500; margin-bottom: 14px; font-size: 1.05rem; }
+  .deger-kart ul { list-style: none; }
+  .deger-kart li {
+    padding: 9px 0; border-bottom: 1px dashed rgba(212,175,55,.18);
+    color: var(--soluk); display: flex; gap: 12px; align-items: baseline;
+  }
+  .deger-kart li:last-child { border-bottom: none; }
+  .deger-kart li::before { content: "◆"; color: var(--altin); font-size: .6rem; }
+
+  /* İlgi alanları — anlatı */
+  .anlati { max-width: 720px; }
+  .anlati p {
+    color: var(--soluk); font-size: 1.1rem; margin-bottom: 22px;
+  }
+  .anlati p:first-of-type::first-letter {
+    font-size: 3.4rem; float: left; line-height: 1;
+    padding: 6px 12px 0 0; color: var(--altin);
+  }
+  .anlati b { color: var(--altin-acik); font-weight: 500; }
+  .alinti {
+    margin: 34px 0; padding: 6px 0 6px 26px;
+    border-left: 2px solid var(--altin);
+    font-style: italic; font-size: 1.25rem; color: var(--metin);
+  }
+
+  /* İletişim */
+  #iletisim { text-align: center; }
+  #iletisim h2::after { margin-left: auto; margin-right: auto; }
+  .iletisum-kutulari {
+    display: flex; gap: 18px; justify-content: center; flex-wrap: wrap;
+    margin-top: 30px;
+  }
+  .iletisum-kutulari a {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 28px; border-radius: 10px;
+    text-decoration: none; font-size: 1rem;
+    border: 1px solid var(--altin); color: var(--altin-acik);
+    background: transparent;
+    transition: all .25s;
+  }
+  .iletisum-kutulari a.dolu {
+    background: linear-gradient(120deg, var(--altin), #b8952d);
+    color: #10141f; font-weight: 600; border-color: transparent;
+  }
+  .iletisum-kutulari a:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(212,175,55,.18); }
+
+  footer {
+    padding: 30px 6vw; text-align: center;
+    color: var(--soluk); font-size: .85rem;
+    border-top: 1px solid rgba(154,167,191,.12);
+  }
+  footer b { color: var(--altin); font-weight: 500; }
+
+  @media (max-width: 1080px) {
+    .hakkimda-grid { grid-template-columns: 260px 1.4fr; }
+    .deger-kart { grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    nav ul { gap: 16px; }
+    .hakkimda-grid { grid-template-columns: 1fr; }
+    .portre { max-width: 320px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="orne">
+  <div class="marka">M&nbsp;Y&nbsp;<b>|</b>&nbsp;HUKUK</div>
+  <ul>
+    <li><a href="#hakkimda">Hakkımda</a></li>
+    <li><a href="#ilgi-alanlari">Hikâye</a></li>
+    <li><a href="#iletisim">İletişim</a></li>
+  </ul>
+</nav>
+
+<header>
+  <div class="uzmanlik orne">Hukukçu</div>
+  <h1>Muhammed Yağmur<br><em>Hak, adalet ve dengeden.</em></h1>
+  <p class="giris">Hukuk alanında çalışan; öğrenmeyi, üretmeyi ve kendini geliştirmeyi yaşamının merkezine almış bir isim. Bu sayfa, hem mesleki duruşunu hem de hayatın içinden yönlerini bir arada gösterir.</p>
+  <div class="cizgi-altin"></div>
+  <a class="asagI orne" href="#hakkimda" aria-label="Aşağı kaydır">⌄</a>
+</header>
+
+<section id="hakkimda">
+  <div class="bolum-baslik orne">01 — Hakkımda</div>
+  <h2>Kitabın, emeğin ve adaletin peşinde</h2>
+  <div class="hakkimda-grid">
+    <figure class="portre">
+      <img src="foto.jpg" alt="Muhammed Yağmur — cübbesiyle mezuniyet fotoğrafı">
+      <figcaption>Mezuniyet gününden</figcaption>
+    </figure>
+    <div>
+      <p>Hukuk, yalnızca bir meslek değil; doğruyu arama biçimidir. Muhammed Yağmur için de durum budur: her dosya bir hayat, her savunma bir sorumluluk, her gün yeni bir çalışma azmidir.</p>
+      <p>Kendini sürekli geliştirmeye adayan bir disiplinle çalışır; kitabı, dili ve düşünceyi mesleğinin ayrılmaz parçaları sayar.</p>
+    </div>
+    <aside class="deger-kart">
+      <h3>Öne çıkanlar</h3>
+      <ul>
+        <li>Sürekli öğrenme disiplini</li>
+        <li>Yabancı dil yetkinliği</li>
+        <li>Dijital üretim ve içerik</li>
+        <li>Sanatla iç içe bir yaşam</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section id="ilgi-alanlari">
+  <div class="bolum-baslik orne">02 — Bir Günün Hikâyesi</div>
+  <h2>Madde madde değil, satır satır</h2>
+  <div class="anlati">
+    <p>Her meslek hayatın bir bölümünü anlatır; asıl hikâye ise masa kapandığında başlar. Onun hikâyesi <b>bir kitabın ilk sayfası</b> gibi açılır: hukukun dilinden çıkmış, edebiyatın, düşüncenin ve tarihin sayfalarında aradığını bulan bir akşam. Çünkü okumak, bir davaya hazırlanmak değil yalnızca — başka hayatları, başka doğruları sınamaktır sessizce.</p>
+    <p>Kimi gece kitap kapanır, <b>perde açılır</b>: bir film, iki saatliğine başka bir ömür yaşamaktır. Ama o bile boş bir zevk değildir; anlatılan hikâyenin nasıl anlatıldığı, bir hukukçunun kulağını keskin tutar.</p>
+    <p class="alinti">"Bir dil öğrenen, bir kez daha var olur."</p>
+    <p>Sonra ufuk genişler. <b>Yabancı dil</b> çalışmak, dünyayla konuşmanın en ciddi yoludur: her yeni kelime, kapısı yeni açılan bir şehirdir. Biriktirdiklerini ise kendine saklamaz — <b>içerik üretir</b>, paylaşır, üretmenin öğrenmenin en kalıcı hâli olduğunu bilir.</p>
+    <p>Zihin kadar bedenin de hakkı vardır bu hikâyede: <b>spor</b>, ertesi günün disiplinini akşamdan ödeyen bir söz gibidir. Ve hikâye ancak sesiyle tamamlanır — eline aldığı <b>enstrümanın</b> tellerinden, dudaklarından dökülen bir <b>türkü</b>. Sözün bittiği yerde müzik başlar; o, memleketin sesini yaşatanlardandır.</p>
+  </div>
+</section>
+
+<section id="iletisim">
+  <div class="bolum-baslik orne">03 — İletişim</div>
+  <h2>Bana ulaşın</h2>
+  <p style="color: var(--soluk);">Mesajlarınız, öneri ve iş birlikleri için yazabilirsiniz.</p>
+  <div class="iletisum-kutulari orne">
+    <a class="dolu" href="mailto:muhammedyagmur4@icloud.com">✉️ muhammedyagmur4@icloud.com</a>
+    <a href="https://www.instagram.com/myhukukk" target="_blank" rel="noopener">@myhukukk</a>
+  </div>
+</section>
+
+<footer class="orne">
+  © 2026 <b>Muhammed Yağmur</b> · Hukukçu — Tüm hakları saklıdır.
+</footer>
+
+</body>
+</html>
